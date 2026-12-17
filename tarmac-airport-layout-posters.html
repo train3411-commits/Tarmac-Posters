@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarmac | Airport layout posters</title>
+<meta name="description" content="Turn the runways, taxiways and terminals of any airport into a clean, print-ready poster. Choose a layout and colors, then save a high-resolution PNG or a vector SVG.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tarmac | Airport layout posters">
+<meta property="og:description" content="Your airport, drawn to scale. Make a print-ready poster from OpenStreetMap data.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232d6fd6'/%3E%3Cpath d='M16 4v24M6 10l20 12M6 22L26 10' stroke='%23ffffff' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f6f9fd;--ink:#0f1c2e;--ink2:#566478;--line:#e3eaf3;--blue:#2d6fd6;--blue2:#1f57b3;--coral:#ee6a55;--yellow:#f5c431;--green:#4fbf7a;--sky:#dbe9fb;
+--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid rgba(45,111,214,.45);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:99px;z-index:50}
+.skip:focus{left:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.site{background:#fff;border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.brand svg{width:30px;height:30px}
+.site nav{display:flex;gap:6px}
+.site nav a{text-decoration:none;color:var(--ink2);font-weight:600;font-size:.9rem;padding:8px 14px;border-radius:99px;transition:background .2s,color .2s}
+.site nav a:hover{background:var(--soft);color:var(--blue)}
+.hero{position:relative;overflow:hidden;background:#fff}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:72px 20px 150px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-weight:700;font-size:.8rem;color:var(--blue2)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+h1{font-weight:800;font-size:clamp(2.4rem,5.6vw,4.3rem);line-height:1.04;letter-spacing:-.035em;margin:0;max-width:13ch}
+.sq{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23ee6a55' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom;background-size:24px 8px;padding-bottom:.16em}
+.lede{font-size:1.12rem;color:var(--ink2);max-width:34rem;margin:28px 0 30px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:700 .95rem/1 var(--font);background:var(--blue);color:#fff;border:1.5px solid var(--blue);border-radius:99px;padding:14px 24px;cursor:pointer;text-decoration:none;box-shadow:0 10px 22px -10px rgba(45,111,214,.65);transition:transform .18s,box-shadow .18s,background .18s,border-color .18s,color .18s}
+.btn:hover{background:var(--blue2);border-color:var(--blue2);transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(45,111,214,.7)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue);background:#fff;box-shadow:0 8px 18px -12px rgba(45,111,214,.6)}
+.btn.sm{padding:7px 14px;font-size:.8rem}
+.btn:disabled{opacity:.45;pointer-events:none}
+.art{position:relative;height:430px}
+.pc{position:absolute;width:200px;height:auto;border-radius:6px;box-shadow:0 26px 40px -18px rgba(15,28,46,.5);animation:float 7s ease-in-out infinite}
+.p1{left:2%;top:50px;--r:-7deg}.p2{left:31%;top:0;--r:3deg;animation-delay:-2.3s;z-index:2}.p3{left:60%;top:70px;--r:9deg;animation-delay:-4.6s}
+@keyframes float{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-12px)}}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:120px;pointer-events:none}
+.waves i{position:absolute;left:0;right:0;bottom:0;height:100%;background-repeat:repeat-x;background-size:400px 100%;animation:drift 24s linear infinite}
+.waves .w1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'%3E%3Cpath d='M0 66 Q100 10 200 66 T400 66 V120 H0Z' fill='%23dbe9fb'/%3E%3C/svg%3E")}
+.waves .w2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'%3E%3Cpath d='M0 80 Q100 34 200 80 T400 80 V120 H0Z' fill='%23fdeeb2'/%3E%3C/svg%3E");animation-duration:30s;animation-direction:reverse;background-position-x:-140px}
+.waves .w3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'%3E%3Cpath d='M0 96 Q100 62 200 96 T400 96 V120 H0Z' fill='%23f6f9fd'/%3E%3C/svg%3E");animation-duration:36s}
+@keyframes drift{to{background-position-x:400px}}
+.maker{background:var(--soft);padding:36px 0 40px}
+.grid{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:36px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(15,28,46,.04),0 18px 36px -24px rgba(15,28,46,.25)}
+.panel h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:1.2rem;font-weight:800;letter-spacing:-.02em}
+.panel h2 span{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:var(--blue);color:#fff;font-size:.74rem;font-weight:800}
+.controls .panel:nth-of-type(2) h2 span{background:var(--coral)}
+label{display:block;font-size:.78rem;font-weight:700;color:var(--ink2);margin:16px 0 6px}
+label small{font-weight:500;color:#8693a5}
+input[type=text],select{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(45,111,214,.14)}
+#code{font-size:1.5rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+select{-webkit-appearance:none;appearance:none;padding-right:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23566478' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input[type=file]{width:100%;font:inherit;font-size:.85rem;color:var(--ink2)}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:.82rem;margin-right:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:99px;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint,#status{font-size:.84rem;color:var(--ink2);margin:8px 0 0}
+#fallback{display:none;font-size:.86rem;margin-top:12px;padding:14px;border-radius:14px;background:#fff4f2;border:1px solid #f9d2cb;line-height:1.5}
+#go{margin-top:18px;width:100%}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:2px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--sky)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 3px 8px rgba(15,28,46,.25);transition:transform .15s}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--sky)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:40px;height:24px;margin:0;border-radius:99px;background:#d6e0ee;position:relative;cursor:pointer;transition:background .2s}
+input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(15,28,46,.3);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+input[type=checkbox]:checked{background:var(--blue)}
+input[type=checkbox]:checked::after{transform:translateX(16px)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:14px}
+.cols div{display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:500}
+input[type=color]{-webkit-appearance:none;appearance:none;width:32px;height:32px;padding:0;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px var(--line);background:none;cursor:pointer;flex:none;overflow:hidden;transition:transform .15s}
+input[type=color]:hover{transform:scale(1.12)}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+.pre{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.pre h3{grid-column:1/-1;margin:12px 0 0;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8693a5}
+.pre button{height:38px;padding:0;border:2px solid #fff;border-radius:12px;box-shadow:0 0 0 1px var(--line);cursor:pointer;animation:chip .45s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .15s}
+.pre button:hover{transform:scale(1.1)}
+.pre button.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--blue);transform:scale(1.04)}
+@keyframes chip{from{opacity:0;transform:scale(.6)}}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.92rem;padding:10px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--blue);font-size:1.1rem;transition:transform .25s,background .2s}
+details[open]>summary::after{transform:rotate(45deg);background:var(--sky)}
+.preview{position:sticky;top:16px;align-self:start}
+.sheet{position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 1px 2px rgba(15,28,46,.04),0 24px 48px -28px rgba(15,28,46,.3);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'%3E%3Cpath d='M0 100 Q100 78 200 100 T400 100 V120 H0Z' fill='%23f1f6fd'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:bottom;background-size:400px 120px}
+.c{display:none}
+#stageViewport{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;overflow:visible;border-radius:5px}
+#stage{display:flex;justify-content:center;align-items:center;width:100%;min-width:0}
+#stage svg{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 300px);min-height:260px;border-radius:4px;box-shadow:0 1px 1px rgba(15,28,46,.1),0 26px 44px -18px rgba(15,28,46,.5);transform-origin:center center;will-change:transform;user-select:none;-webkit-user-select:none}
+.selection-rect{position:absolute;z-index:5;border:2px solid var(--blue);background:rgba(45,111,214,.17);border-radius:4px;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.85) inset}
+.selection-rect[hidden]{display:none!important}
+.editing #stageViewport{overflow:hidden;touch-action:none;overscroll-behavior:contain;cursor:crosshair}
+.editing #stage svg{max-height:58vh;min-height:0}
+.editing.tool-pan #stageViewport{cursor:grab}
+.editing.tool-pan.dragging #stageViewport{cursor:grabbing}
+.select-tools{display:grid;gap:10px;margin-top:12px;padding:14px;background:#f7faff;border:1px solid var(--line);border-radius:16px}
+.select-tools[hidden]{display:none!important}
+.tool-row{display:flex;align-items:end;gap:12px;min-width:0}
+.tool-field{flex:1;min-width:0}
+.tool-field label{margin:0 0 5px;font-size:.76rem}
+.tool-field select{min-height:44px}
+.tool-caption{font-size:.8rem;font-weight:700;color:var(--ink2);padding-bottom:10px}
+.zoom-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zoom-controls .btn{min-width:44px;min-height:44px;padding:8px 13px;box-shadow:none}
+.zoom-controls output{min-width:54px;text-align:center;font-size:.85rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.zoom-controls #resetView{font-size:.82rem;padding-inline:14px}
+.tool-hint{margin:0;color:var(--ink2);font-size:.78rem;line-height:1.45}
+
+#stage.pulse svg{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:.2;transform:translateY(10px) scale(.985)}}
+figcaption{font-size:.78rem;color:var(--ink2);margin-top:12px}
+.note{font-size:.8rem;font-weight:700;color:var(--coral);margin:6px 0 0;min-height:1em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.editbar{font-size:.8rem;line-height:1.45;color:var(--coral);font-weight:600;margin:12px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.editbar[hidden]{display:none}
+#edit[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+.editing #stage svg{outline:3px dashed var(--coral);outline-offset:4px}
+button,.btn,summary,label{touch-action:manipulation}
+
+body.editing #stage,body.editing #stage svg{user-select:none;-webkit-user-select:none}
+body.editing #stageViewport{overscroll-behavior:contain}
+body.editing.tool-box #stageViewport{cursor:crosshair}
+body.editing.tool-pan #stageViewport{cursor:grab}
+body.editing.tool-pan.dragging #stageViewport{cursor:grabbing}
+section.band{padding:72px 0 56px;background:#fff;position:relative}
+section.band+section.band{padding-top:24px}
+section.band h2{font-weight:800;font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:-.03em;margin:0 0 34px}
+section.band h2::after{content:"";display:block;width:72px;height:8px;margin-top:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23f5c431' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;background-size:24px 8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;margin:0;padding:0}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 36px -28px rgba(15,28,46,.3);transition:transform .25s,box-shadow .25s}
+.steps li:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(15,28,46,.35)}
+.steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-size:.85rem;margin-bottom:14px}
+.steps li:nth-child(1) b{background:var(--blue)}.steps li:nth-child(2) b{background:var(--coral)}.steps li:nth-child(3) b{background:#e0a300}
+.steps p{margin:0;color:var(--ink2)}
+.faq{max-width:48rem}
+.faq details{margin:0;border-top:1px solid var(--line);padding:6px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-size:1.02rem;font-weight:700}
+.faq p{margin:0 0 14px;color:var(--ink2);animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+footer{position:relative;background:var(--soft);padding:70px 0 40px;font-size:.88rem;color:var(--ink2)}
+footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='40' viewBox='0 0 400 40'%3E%3Cpath d='M0 0H400V16Q300 40 200 16T0 16Z' fill='%23ffffff'/%3E%3C/svg%3E") repeat-x;background-size:400px 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#ov{display:none;position:fixed;inset:0;background:rgba(15,28,46,.86);z-index:40;overflow:auto;padding:24px;text-align:center;color:#fff}
+#ov a{color:#fff}
+#ov img{max-width:min(560px,100%);height:auto;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.1s}.js .reveal.d2{transition-delay:.2s}
+.hero-text>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+.hero-text>*:nth-child(2){animation-delay:.08s}.hero-text>*:nth-child(3){animation-delay:.16s}.hero-text>*:nth-child(4){animation-delay:.24s}
+@media(max-width:900px){
+ .grid{grid-template-columns:1fr;gap:20px}
+ .hero-in{grid-template-columns:1fr;padding:44px 20px 120px;gap:8px}
+ .art{height:270px}.pc{width:124px}.p1{top:34px}.p3{top:44px}
+ .preview{order:-1;position:relative;top:auto;z-index:5;background:var(--soft);padding:8px 0 10px}
+ .sheet{padding:14px 10px;border-radius:18px}
+ #stage svg{max-height:42vh;min-height:0}
+ .editing #stage svg{max-height:58vh;min-height:0}
+ figcaption,.note{display:none}
+ .actions{margin-top:8px}.actions .btn{padding:11px 16px;font-size:.88rem}
+ .editbar{font-size:.74rem;margin-top:8px}
+ .select-tools{padding:12px;margin-top:10px;gap:9px}
+ .tool-row{align-items:stretch;flex-direction:column;gap:6px}
+ .tool-caption{padding:0}
+ .zoom-controls{flex-direction:row;align-items:center}
+ .zoom-controls .btn{flex:1}
+ .zoom-controls #resetView{flex:1.3}
+ .tool-field select{font-size:16px}
+ .steps{grid-template-columns:1fr}
+ input[type=text],select{font-size:16px}
+ .btn{min-height:44px}.btn.sm{min-height:38px}
+ .cols div{min-height:42px}
+ input[type=range]{height:36px}
+ input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-10px}
+ .pre{gap:8px}.pre button{height:42px}
+ summary{padding:12px 0}
+ .site nav a{padding:10px 10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tarmac","description":"Create print-ready airport layout posters from OpenStreetMap data.","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+<a class="skip" href="#maker">Skip to the poster maker</a>
+<main id="top">
+<section class="hero"><div class="wrap hero-in"><div class="hero-text"><p class="eyebrow"><span class="dot"></span>Airport layout posters</p><h1>Your airport, <span class="sq">drawn to scale.</span></h1><p class="lede">Runways, taxiways, aprons and terminals, pulled from open map data and set on a clean poster. Pick a layout, choose the colors, and save a file that is ready to print.</p><div class="cta-row"><a class="btn" href="#maker">Start a poster</a><a class="btn ghost" href="#how">How it works</a></div></div><div class="art" aria-hidden="true"><svg class="pc p1" viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="160" rx="4" fill="#3f7fb3"/><text x="11" y="22" fill="#fff" font-size="12" font-weight="800" font-family="Helvetica Neue,Arial,sans-serif">ORD</text><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M40 52H86"/><path d="M30 76H92M30 86H92"/><path d="M72 68L52 100"/><path d="M30 110H90M30 120H80"/><path d="M42 134H70"/></g></svg><svg class="pc p2" viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="160" rx="4" fill="#e0604d"/><text x="11" y="22" fill="#fff" font-size="12" font-weight="800" font-family="Helvetica Neue,Arial,sans-serif">SFO</text><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M18 72L102 62"/><path d="M18 84L102 74"/><path d="M52 40L70 120"/><path d="M64 38L82 118"/></g></svg><svg class="pc p3" viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="160" rx="4" fill="#f2c230"/><text x="11" y="22" fill="#17325a" font-size="12" font-weight="800" font-family="Helvetica Neue,Arial,sans-serif">TPA</text><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M36 44V120"/><path d="M62 56V108"/><path d="M26 100L98 102"/></g></svg></div></div><div class="waves" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i></div></section>
+<section class="maker" id="maker" aria-labelledby="mk"><div class="wrap">
+<h2 class="sr" id="mk">Poster maker</h2>
+<div class="grid">
+<div class="controls">
+<section class="panel">
+<h2><span>01</span>Airport</h2>
+<label for="code">Airport code <small>(IATA like TPA, or ICAO like KTPA)</small></label>
+<input type="text" id="code" value="YOU" maxlength="4" autocomplete="off" spellcheck="false">
+<p class="hint" id="hint">Name, city and country fill in automatically. You can edit them.</p>
+<label for="name">Name</label><input type="text" id="name" value="Your Airport Here">
+<div class="two"><div><label for="city">City</label><input type="text" id="city" value="Your City, State"></div>
+<div><label for="country">Country</label><input type="text" id="country" value="Your Country"></div></div>
+<button class="btn" id="go" type="button">Load runway map</button>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="fallback"><b>Couldn’t reach OpenStreetMap.</b> The servers may be busy, or this page may be blocked from making requests. You can still do it by hand: <a id="otlink" href="#" target="_blank" rel="noopener">open the query in Overpass Turbo</a>, choose <b>Export → GeoJSON → download</b>, then upload the file here.</div>
+<label for="file">Or upload a file <small>(Overpass JSON or GeoJSON)</small></label>
+<input type="file" id="file" accept=".json,.geojson">
+</section>
+<section class="panel">
+<h2><span>02</span>Style</h2>
+<label for="layout">Layout</label>
+<select id="layout"><option value="poster">Poster, large code</option><option value="board">Flip board, code tiles</option><option value="classic">Classic print, info block</option><option value="minimal">Minimal, spaced code</option><option value="code">Code only, no info</option></select>
+<label for="calign">Code alignment <small>(code only layout)</small></label>
+<select id="calign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+<label for="pos">Code position <small>(flip board only)</small></label>
+<select id="pos"><option value="top">Top</option><option value="bottom">Bottom</option></select>
+<label for="bmin">Hide small buildings <span id="bval" style="float:right"></span></label>
+<input type="range" id="bmin" min="0" max="10000" step="250" value="2500">
+<p class="hint">To keep or remove individual buildings, use <b>Select buildings</b> under the poster. Zoom in or drag a box to edit several at once.</p>
+<div class="cols"><div><input type="checkbox" id="s_rl" checked><label for="s_rl" style="all:unset;cursor:pointer">Runway names</label></div><div><input type="checkbox" id="s_tl"><label for="s_tl" style="all:unset;cursor:pointer">Taxiway names</label></div>
+<div><input type="checkbox" id="s_only"><label for="s_only" style="all:unset;cursor:pointer">Runways only</label></div></div>
+<label id="themelabel">Theme</label><div class="pre" id="pre" role="group" aria-labelledby="themelabel"></div>
+<details><summary>Custom colors</summary><div class="cols" id="cols"></div></details>
+<details><summary>Fine-tune</summary>
+<label for="rw">Runway thickness</label><input type="range" id="rw" min="2" max="18" value="8">
+<label for="tw">Taxiway thickness</label><input type="range" id="tw" min="0.5" max="5" step="0.5" value="1.5">
+<label for="zoom">Map size</label><input type="range" id="zoom" min="60" max="100" value="96">
+<label for="rot">Rotate map <button type="button" class="btn ghost sm" id="north" style="float:right;margin-top:-6px">North up</button></label><input type="range" id="rot" min="-180" max="180" value="0">
+<div class="cols">
+<div><input type="checkbox" id="s_apron" checked><label for="s_apron" style="all:unset;cursor:pointer">Aprons</label></div>
+<div><input type="checkbox" id="s_building" checked><label for="s_building" style="all:unset;cursor:pointer">Buildings</label></div>
+<div><input type="checkbox" id="s_taxi" checked><label for="s_taxi" style="all:unset;cursor:pointer">Taxiways</label></div>
+<div><input type="checkbox" id="s_compass" checked><label for="s_compass" style="all:unset;cursor:pointer">Compass</label></div>
+<div><input type="checkbox" id="s_scale" checked><label for="s_scale" style="all:unset;cursor:pointer">Scale bar</label></div>
+<div><input type="checkbox" id="s_coords" checked><label for="s_coords" style="all:unset;cursor:pointer">Coordinates</label></div>
+<div><input type="checkbox" id="s_frame"><label for="s_frame" style="all:unset;cursor:pointer">Border</label></div></div>
+</details>
+</section>
+</div>
+<div class="preview">
+<figure style="margin:0"><div class="sheet"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div id="stageViewport" class="stage-viewport"><div id="stage" aria-live="polite"></div><div id="selectionRect" class="selection-rect" hidden aria-hidden="true"></div></div></div>
+<figcaption>Fig. 1. Live preview, 3:4. PNG exports at 3000 × 4000 px, about 10 × 13 in at 300 dpi. SVG scales to any size.</figcaption></figure>
+<p class="note" id="demo"></p>
+<div class="actions"><button class="btn" id="png" type="button">Save poster (PNG)</button><button class="btn ghost" id="svg" type="button">Download SVG</button><button class="btn ghost" id="edit" type="button" aria-pressed="false">Select buildings</button></div>
+<p class="editbar" id="editbar" hidden><span id="editmsg"></span><button type="button" class="btn ghost sm" id="reset" disabled>Reset picks</button></p>
+<div class="select-tools" id="selectTools" hidden aria-label="Building selection tools">
+ <div class="tool-row"><div class="tool-field"><label for="pickMode">Selection tool</label><select id="pickMode"><option value="tap">Tap individual buildings</option><option value="box">Drag a selection box</option><option value="pan">Move the zoomed map</option></select></div></div>
+ <div class="tool-row zoom-row"><span class="tool-caption">Zoom</span><div class="zoom-controls"><button type="button" class="btn ghost" id="zoomOut" aria-label="Zoom out">−</button><output id="zoomReadout" aria-live="polite">100%</output><button type="button" class="btn ghost" id="zoomIn" aria-label="Zoom in">+</button><button type="button" class="btn ghost" id="resetView">Fit view</button></div></div>
+ <div class="tool-row" id="boxOptions"><div class="tool-field"><label for="boxAction">When you drag a box</label><select id="boxAction"><option value="hide">Hide selected buildings</option><option value="show">Keep selected buildings</option></select></div></div>
+ <p class="tool-hint" id="toolHint">Zoom in, then tap a building to change whether it appears on the poster.</p>
+</div>
+</div>
+</div></div></section>
+<section class="band" id="how"><div class="wrap">
+<h2 class="reveal">How it works</h2>
+<ol class="steps reveal">
+<li><b>01</b><p>Type an airport code. The name, city and country fill in for the airports we know, and you can change any of them.</p></li>
+<li><b>02</b><p>Load the map, then choose a layout and a color theme. Every color, line weight and label can be adjusted.</p></li>
+<li><b>03</b><p>Save a high-resolution PNG, or an SVG if you want to print larger or edit it in a design tool.</p></li>
+</ol>
+</div></section>
+<section class="band" id="faq"><div class="wrap">
+<h2 class="reveal">Questions</h2>
+<div class="faq reveal">
+<details><summary>Where does the map data come from?</summary><p>From OpenStreetMap, a map built by volunteers. Your browser asks the Overpass service for the airport’s runways, taxiways, aprons and buildings, and draws the poster locally. Nothing is stored on a server, and there are no accounts.</p></details>
+<details><summary>Why is an airport missing buildings or runway numbers?</summary><p>The poster shows what has been mapped. Large airports are usually detailed, and smaller ones may only have the runways and a few taxiways. Names and numbers only appear when the map data includes them.</p></details>
+<details><summary>How large can I print it?</summary><p>The PNG is 3000 × 4000 pixels, which is about 10 × 13 inches at 300 dpi. For a bigger print, download the SVG. It is a vector file, so it stays sharp at any size.</p></details>
+<details><summary>Can I sell the prints?</summary><p>OpenStreetMap data is available under the Open Database License, which generally allows it as long as you credit “© OpenStreetMap contributors”. This is a general note, not legal advice, so check the license for your use.</p></details>
+<details><summary>Is this connected to any airport?</summary><p>No. Tarmac is an independent tool. Airport names and codes are used only to describe the place being mapped.</p></details>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the Open Database License.</span><span>A static page. No tracking, no accounts.</span></div></footer>
+<div id="ov" role="dialog" aria-modal="true" aria-label="Your poster image"><p>Right-click (or long-press) the image to save it.</p><p><a id="dla" download="airport-poster.png">Or try this download link</a> · <a href="#" id="cl">Close</a></p><img id="oi" alt="Finished airport poster"></div>
+<noscript><p style="padding:20px">This tool needs JavaScript to draw the poster.</p></noscript>
+<script>
+var $=function(i){return document.getElementById(i)};
+var PRE={
+ midnight:{n:"Midnight",bg:"#141414",apron:"#2b2b2b",building:"#4d4d4d",taxi:"#707070",run:"#ffffff",text:"#ffffff"},
+ paper:{n:"Paper",bg:"#ecebe8",apron:"#cfccc6",building:"#111111",taxi:"#111111",run:"#111111",text:"#111111"},
+ charcoal:{n:"Charcoal",bg:"#1c1c1e",apron:"#2c2c2e",building:"#ffffff",taxi:"#ffffff",run:"#ffffff",text:"#ffffff"},
+ blueprint:{n:"Blueprint",bg:"#0b2a4a",apron:"#123c66",building:"#2c6aa0",taxi:"#7fb3e6",run:"#ffffff",text:"#dbeafe"},
+ sand:{n:"Sand",bg:"#f3e6d3",apron:"#e2cfb2",building:"#b5835a",taxi:"#6b4a35",run:"#3a2418",text:"#3a2418"},
+ slate:{n:"Slate",bg:"#020617",apron:"#0f172a",building:"#1e293b",taxi:"#2f3b52",run:"#4b5d78",text:"#cbd5e1"}
+};
+function mix(a,b,t){var h=function(x){return[1,3,5].map(function(i){return parseInt(x.substr(i,2),16)})},p=h(a),q=h(b);return"#"+p.map(function(v,i){return("0"+Math.round(v+(q[i]-v)*t).toString(16)).slice(-2)}).join("")}
+function solid(k,n,bg){PRE[k]={n:n,bg:bg,run:"#ffffff",text:"#ffffff",taxi:mix(bg,"#ffffff",.55),apron:mix(bg,"#ffffff",.14),building:mix(bg,"#ffffff",.35)}}
+function tint(k,n,bg,ink){PRE[k]={n:n,bg:bg,run:ink,text:ink,taxi:mix(bg,ink,.55),apron:mix(bg,ink,.1),building:mix(bg,ink,.4)}}
+[["blue","Blue","#0a56b0"],["teal","Teal","#078a77"],["indigo","Indigo","#3f5bbf"],["turq","Turquoise","#3fbfbd"],["coral","Coral","#ff6f61"],["hotpink","Hot pink","#ff7aa8"],
+ ["green","Green","#6fbf5f"],["navy","Dark blue","#3b5a7e"],["steelblue","Steel blue","#4a85ad"],["gray","Gray","#a9a2a0"],["steel","Steel","#58534f"],["yellow","Yellow","#f0c810"],
+ ["orange","Orange","#f4a60f"],["red","Red","#dd5b4b"],["dpurple","Dark purple","#95408a"],["purple","Purple","#c27ab5"],["pink","Pink","#eba0a8"]].forEach(function(x){solid(x[0],x[1],x[2])});
+[["peach","Peach","#f8dfd0","#4f7fb5"],["cream","Cream","#fbf0d3","#2e7d4f"],["blush","Blush","#f9dde6","#4a7fb0"],["lilac","Lilac","#dcd6f6","#2f9a9a"],["lemon","Lemon","#f6f3c8","#d4672a"],["rose","Rose","#fbd7da","#d94c7e"],
+ ["mint","Mint","#d9efe0","#2f7a5a"],["sky","Sky","#dbe8fa","#3b6bb5"],["aqua","Aqua","#d8f4f2","#1b9aa0"],["water","Water","#c4c9cb","#2f3d45"]].forEach(function(x){tint(x[0],x[1],x[2],x[3])});
+var CK=["bg","apron","building","taxi","run","text"];
+var CL={bg:"Background",apron:"Aprons",building:"Buildings",taxi:"Taxiways",run:"Runways",text:"Text & frame"};
+var feats=[],isDemo=true,ov={},editMode=false;
+var pickMode="tap",boxAction="hide",editZoom=1,editPanX=0,editPanY=0,dragState=null,pointerMap={},pinchState=null;
+CK.forEach(function(k){$("cols").insertAdjacentHTML("beforeend",'<div><input type="color" id="c_'+k+'"><span>'+CL[k]+'</span></div>')});
+var GR=[["Classic",["midnight","paper","charcoal","blueprint","sand","slate"]],["Bold",["blue","teal","indigo","turq","coral","hotpink","green","navy","steelblue","gray","steel","yellow","orange","red","dpurple","purple","pink"]],["Pastel",["peach","cream","blush","lilac","lemon","rose","mint","sky","aqua","water"]]];
+GR.forEach(function(g){$("pre").insertAdjacentHTML("beforeend","<h3>"+g[0]+"</h3>");g[1].forEach(function(k){
+ var p=PRE[k],b=document.createElement("button");b.title=p.n;b.style.background="linear-gradient(135deg,"+p.bg+" 55%,"+p.run+" 55%)";
+ b.onclick=function(){CK.forEach(function(c){$("c_"+c).value=p[c]});render()};$("pre").appendChild(b)})});
+CK.forEach(function(c){$("c_"+c).value=PRE.blue[c]});
+[].forEach.call(document.querySelectorAll("#pre button"),function(b){if(b.title===PRE.blue.n)b.classList.add("on")});
+
+function classify(t){t=t||{};var a=t.aeroway;
+ if(a==="runway")return"run";if(a==="taxiway"||a==="taxilane")return"taxi";
+ if(a==="apron")return"apron";if(a==="terminal"||a==="helipad"||t.building)return"building";return null}
+function buildingStats(c){
+ var n=c.length,sx=0,sy=0,ar=0,cl=Math.cos(c[0][1]*Math.PI/180),k=111320;
+ for(var i=0;i<n-1;i++){sx+=c[i][0];sy+=c[i][1];ar+=c[i][0]*c[i+1][1]-c[i+1][0]*c[i][1]}
+ return{area:Math.abs(ar/2)*k*k*cl,cx:sx/(n-1),cy:sy/(n-1)};
+}
+function add(t,c){var k=classify(t);if(!k||c.length<2)return;var f=c[0],l=c[c.length-1];
+ var cl=c.length>3&&f[0]===l[0]&&f[1]===l[1];
+ if(k==="run"||k==="taxi")feats.push({k:k,c:c,poly:false,ref:(t&&t.ref)||""});
+ else if(cl){var f={k:k,c:c,poly:true};if(k==="building"){var m=buildingStats(c);f.area=m.area;f.cx=m.cx;f.cy=m.cy}feats.push(f)}}
+function parse(d){feats=[];
+ if(d.elements)d.elements.forEach(function(e){
+  if(e.type==="way"&&e.geometry)add(e.tags,e.geometry.map(function(p){return[p.lon,p.lat]}));
+  else if(e.type==="relation"&&e.members)e.members.forEach(function(m){
+   if(m.geometry&&m.role!=="inner")add(e.tags,m.geometry.map(function(p){return[p.lon,p.lat]}))})});
+ else if(d.features)d.features.forEach(function(f){var g=f.geometry;if(!g)return;var p=f.properties||{},t=p.tags||p;
+  if(g.type==="LineString")add(t,g.coordinates);
+  else if(g.type==="MultiLineString")g.coordinates.forEach(function(c){add(t,c)});
+  else if(g.type==="Polygon")add(t,g.coordinates[0]);
+  else if(g.type==="MultiPolygon")g.coordinates.forEach(function(q){add(t,q[0])})});
+ if(!feats.length){setStatus("No runways or taxiways found in that data.");loadDemo();return false}
+ isDemo=false;return true}
+function tagIds(){feats.forEach(function(f,i){f.id=i});ov={};if(window.updEdit)updEdit()}
+function setStatus(s){$("status").textContent=s}
+
+function loadDemo(){
+ feats=[];isDemo=true;var la=27.9755,lo=-82.5332,cs=Math.cos(la*Math.PI/180);
+ function m(p){return[lo+p[0]/(111320*cs),la-p[1]/111320]}
+ function line(k,pts,ref){feats.push({k:k,c:pts.map(m),poly:false,ref:ref||""})}
+ function poly(k,pts){var c=pts.map(m);c.push(c[0]);var f={k:k,c:c,poly:true,ref:""};if(k==="building"){var z=buildingStats(c);f.area=z.area;f.cx=z.cx;f.cy=z.cy}feats.push(f)}
+ function ring(r,n){var p=[],j;for(j=0;j<=n;j++)p.push([r*Math.cos(j/n*6.2832),r*Math.sin(j/n*6.2832)]);return p}
+ function pol(a,r){var t=a*Math.PI/180;return[r*Math.sin(t),-r*Math.cos(t)]}
+ function rr(cx,cy,w,h,a){var r=a*Math.PI/180,co=Math.cos(r),si=Math.sin(r);poly("building",[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(function(p){return[cx+p[0]*co-p[1]*si,cy+p[0]*si+p[1]*co]}))}
+ poly("apron",ring(720,64).slice(0,64));line("taxi",ring(720,96),"A");
+ [[0,"18/36"],[60,"06/24"],[120,"12/30"]].forEach(function(r){line("run",[pol(r[0],-1650),pol(r[0],-500)],r[1]);line("run",[pol(r[0],500),pol(r[0],1650)],r[1])});
+ poly("building",ring(200,40).slice(0,40));
+ [30,90,150,210,270,330].forEach(function(a){var p=pol(a,570);rr(p[0],p[1],120,120,a)})}
+function dms(v,p,n){var h=v<0?n:p;v=Math.abs(v);var d=Math.floor(v),mi=Math.floor((v-d)*60),s=Math.round(((v-d)*60-mi)*60);
+ if(s===60){s=0;mi++}return d+"°"+mi+"′"+s+"″"+h}
+
+var DB={};
+"United States|ATL;Hartsfield–Jackson Atlanta International Airport;Atlanta, Georgia|LAX;Los Angeles International Airport;Los Angeles, California|ORD;O’Hare International Airport;Chicago, Illinois|DFW;Dallas/Fort Worth International Airport;Dallas–Fort Worth, Texas|DEN;Denver International Airport;Denver, Colorado|JFK;John F. Kennedy International Airport;New York, New York|SFO;San Francisco International Airport;San Francisco, California|SEA;Seattle–Tacoma International Airport;Seattle, Washington|LAS;Harry Reid International Airport;Las Vegas, Nevada|MCO;Orlando International Airport;Orlando, Florida|MIA;Miami International Airport;Miami, Florida|CLT;Charlotte Douglas International Airport;Charlotte, North Carolina|PHX;Phoenix Sky Harbor International Airport;Phoenix, Arizona|EWR;Newark Liberty International Airport;Newark, New Jersey|IAH;George Bush Intercontinental Airport;Houston, Texas|BOS;Boston Logan International Airport;Boston, Massachusetts|MSP;Minneapolis–Saint Paul International Airport;Minneapolis, Minnesota|DTW;Detroit Metropolitan Wayne County Airport;Detroit, Michigan|FLL;Fort Lauderdale–Hollywood International Airport;Fort Lauderdale, Florida|PHL;Philadelphia International Airport;Philadelphia, Pennsylvania|LGA;LaGuardia Airport;New York, New York|BWI;Baltimore/Washington International Airport;Baltimore, Maryland|SLC;Salt Lake City International Airport;Salt Lake City, Utah|DCA;Ronald Reagan Washington National Airport;Washington, D.C.|IAD;Washington Dulles International Airport;Dulles, Virginia|SAN;San Diego International Airport;San Diego, California|TPA;Tampa International Airport;Tampa, Florida|PDX;Portland International Airport;Portland, Oregon|HNL;Daniel K. Inouye International Airport;Honolulu, Hawaii|MDW;Chicago Midway International Airport;Chicago, Illinois|STL;St. Louis Lambert International Airport;St. Louis, Missouri|BNA;Nashville International Airport;Nashville, Tennessee|AUS;Austin–Bergstrom International Airport;Austin, Texas|MSY;Louis Armstrong New Orleans International Airport;New Orleans, Louisiana|RDU;Raleigh–Durham International Airport;Raleigh, North Carolina|SJC;San José Mineta International Airport;San Jose, California|OAK;Oakland International Airport;Oakland, California|SMF;Sacramento International Airport;Sacramento, California|MCI;Kansas City International Airport;Kansas City, Missouri|CLE;Cleveland Hopkins International Airport;Cleveland, Ohio|PIT;Pittsburgh International Airport;Pittsburgh, Pennsylvania|IND;Indianapolis International Airport;Indianapolis, Indiana|CMH;John Glenn Columbus International Airport;Columbus, Ohio|SAT;San Antonio International Airport;San Antonio, Texas|HOU;William P. Hobby Airport;Houston, Texas|RSW;Southwest Florida International Airport;Fort Myers, Florida|JAX;Jacksonville International Airport;Jacksonville, Florida|PBI;Palm Beach International Airport;West Palm Beach, Florida|SRQ;Sarasota Bradenton International Airport;Sarasota, Florida|ANC;Ted Stevens Anchorage International Airport;Anchorage, Alaska|SJU;Luis Muñoz Marín International Airport;San Juan, Puerto Rico"
+.split("|").forEach(function(x,i){if(!i)return;var p=x.split(";");DB[p[0]]=[p[1],p[2],"United States"]});
+"United Kingdom|LHR;Heathrow Airport;London|LGW;Gatwick Airport;London|MAN;Manchester Airport;Manchester|EDI;Edinburgh Airport;Edinburgh"
+.concat("|France|CDG;Paris Charles de Gaulle Airport;Paris|Netherlands|AMS;Amsterdam Airport Schiphol;Amsterdam|Germany|FRA;Frankfurt Airport;Frankfurt|MUC;Munich Airport;Munich|BER;Berlin Brandenburg Airport;Berlin|Spain|MAD;Adolfo Suárez Madrid–Barajas Airport;Madrid|BCN;Josep Tarradellas Barcelona–El Prat Airport;Barcelona|Italy|FCO;Leonardo da Vinci–Fiumicino Airport;Rome|Switzerland|ZRH;Zurich Airport;Zurich|Ireland|DUB;Dublin Airport;Dublin|Turkey|IST;Istanbul Airport;Istanbul|United Arab Emirates|DXB;Dubai International Airport;Dubai|AUH;Zayed International Airport;Abu Dhabi|Qatar|DOH;Hamad International Airport;Doha|Singapore|SIN;Singapore Changi Airport;Singapore|Hong Kong|HKG;Hong Kong International Airport;Hong Kong|Japan|NRT;Narita International Airport;Tokyo|HND;Haneda Airport;Tokyo|South Korea|ICN;Incheon International Airport;Seoul|China|PEK;Beijing Capital International Airport;Beijing|PVG;Shanghai Pudong International Airport;Shanghai|Australia|SYD;Sydney Kingsford Smith Airport;Sydney|MEL;Melbourne Airport;Melbourne|New Zealand|AKL;Auckland Airport;Auckland|Canada|YYZ;Toronto Pearson International Airport;Toronto|YVR;Vancouver International Airport;Vancouver|YUL;Montréal–Trudeau International Airport;Montréal|Mexico|MEX;Mexico City International Airport;Mexico City|CUN;Cancún International Airport;Cancún|Brazil|GRU;São Paulo/Guarulhos International Airport;São Paulo|Colombia|BOG;El Dorado International Airport;Bogotá|Argentina|EZE;Ministro Pistarini International Airport;Buenos Aires|South Africa|JNB;O. R. Tambo International Airport;Johannesburg|CPT;Cape Town International Airport;Cape Town|India|DEL;Indira Gandhi International Airport;New Delhi|BOM;Chhatrapati Shivaji Maharaj International Airport;Mumbai|Thailand|BKK;Suvarnabhumi Airport;Bangkok|Malaysia|KUL;Kuala Lumpur International Airport;Kuala Lumpur|Egypt|CAI;Cairo International Airport;Cairo|Denmark|CPH;Copenhagen Airport;Copenhagen|Sweden|ARN;Stockholm Arlanda Airport;Stockholm|Norway|OSL;Oslo Airport;Oslo|Finland|HEL;Helsinki Airport;Helsinki|Austria|VIE;Vienna International Airport;Vienna|Belgium|BRU;Brussels Airport;Brussels|Portugal|LIS;Humberto Delgado Airport;Lisbon|Greece|ATH;Athens International Airport;Athens|Bahamas|NAS;Lynden Pindling International Airport;Nassau")
+.split("|").reduce(function(c,x){if(x.indexOf(";")<0)return x;var p=x.split(";");DB[p[0]]=[p[1],p[2],c];return c},"United Kingdom");
+function fill(){var c=$("code").value.trim().toUpperCase();if(c.length===4&&c[0]==="K")c=c.slice(1);var r=DB[c];
+ $("hint").textContent=r?"Filled in from the airport list. You can edit any field.":($("code").value.length>=3?"Code not in the built-in list, so type the name and city yourself.":"Name, city and country fill in automatically. You can edit them.");
+ if(r){$("name").value=r[0];$("city").value=r[1];$("country").value=r[2]}}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+function visible(ign){
+ var min=+$("bmin").value,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ feats.forEach(function(f){if(f.k==="building")return;f.c.forEach(function(p){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]})});
+ var mg=.0012,k=111320;
+ return feats.filter(function(f){
+  if(f.k!=="building")return true;
+  var o=ign?null:ov[f.id];if(o==="hide")return false;if(o==="show")return true;
+  var m=f.area===undefined?buildingStats(f.c):f;
+  if(m.area<min)return false;
+  return m.cx>x0-mg&&m.cx<x1+mg&&m.cy>y0-mg&&m.cy<y1+mg;
+ });
+}
+function render(){if(feats.length&&feats[0].id===undefined)tagIds();var vis=visible(),visA=visible(true);
+ var W=900,H=1200,C={};CK.forEach(function(k){C[k]=$("c_"+k).value});
+ var code=$("code").value.toUpperCase(),name=$("name").value.toUpperCase(),city=$("city").value.toUpperCase(),ctry=$("country").value.toUpperCase();
+ var L=$("layout").value,top=$("pos").value==="top",T=C.text,F="Helvetica Neue,Helvetica,Arial,sans-serif";
+ var coordsOn=$("s_coords").checked&&!isDemo,only=$("s_only").checked,noInfo=L==="code";
+ var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+ visA.forEach(function(f){f.c.forEach(function(p){if(p[0]<mnx)mnx=p[0];if(p[0]>mxx)mxx=p[0];if(p[1]<mny)mny=p[1];if(p[1]>mxy)mxy=p[1]})});
+ var clat=(mny+mxy)/2,clon=(mnx+mxx)/2,cs=Math.cos(clat*Math.PI/180);
+ var coords=dms(clat,"N","S")+"  "+dms(clon,"E","W");
+ var th=+$("rot").value*Math.PI/180,co=Math.cos(th),si=Math.sin(th);
+ var rp=function(p){var X=(p[0]-clon)*cs,Y=-(p[1]-clat);return[X*co-Y*si,X*si+Y*co]};
+ var projected={},rA=visA.map(function(f){var c=f.c.map(rp);projected[f.id]=c;return{k:f.k,c:c}});
+ var rf=vis.map(function(f){return{k:f.k,poly:f.poly,ref:f.ref,o:f.c,c:projected[f.id]||f.c.map(rp)}});
+ var xs=[],ys=[],srt=function(u,v){return u-v};
+ rA.forEach(function(f){if(f.k!=="run")f.c.forEach(function(p){xs.push(p[0]);ys.push(p[1])})});
+ xs.sort(srt);ys.sort(srt);var lo=Math.floor(xs.length*.01),hi=Math.ceil(xs.length*.99)-1;
+ var a=xs.length?xs[lo]:1e9,b=xs.length?xs[hi]:-1e9,c2=xs.length?ys[lo]:1e9,d2=xs.length?ys[hi]:-1e9;
+ rA.forEach(function(f){if(f.k==="run")f.c.forEach(function(p){if(p[0]<a)a=p[0];if(p[0]>b)b=p[0];if(p[1]<c2)c2=p[1];if(p[1]>d2)d2=p[1]})});
+ var R,out="";
+ function tx(x,y,t,sz,w,ls,an,fam){return'<text x="'+x+'" y="'+y+'" fill="'+T+'" font-size="'+sz+'" font-weight="'+w+'" letter-spacing="'+ls+'" text-anchor="'+(an||"middle")+'" font-family="'+(fam||F)+'">'+esc(t)+'</text>'}
+ function nb(t,y,base,wt,ls,maxW,min){var sz=base,w=function(str,z){return str.length*(z*.66+ls)},ln=[t];
+  while(w(t,sz)>maxW&&sz>min)sz--;
+  if(w(t,sz)>maxW){var wd=t.split(" "),best=1e9,bi=1;for(var i=1;i<wd.length;i++){var m=Math.max(wd.slice(0,i).join(" ").length,wd.slice(i).join(" ").length);if(m<best){best=m;bi=i}}
+   ln=[wd.slice(0,bi).join(" "),wd.slice(bi).join(" ")];sz=base*.85;while(w(ln[0].length>ln[1].length?ln[0]:ln[1],sz)>maxW&&sz>10)sz--}
+  var lh=sz*1.2,o="";ln.forEach(function(x,i){o+=tx(450,y+i*lh,x,sz,wt,ls)});return{s:o,b:y+(ln.length-1)*lh}}
+ function tiles(y0){var n=code.length,tw=96,g=10,tot=n*tw+(n-1)*g,x0=450-tot/2,s="";
+  for(var i=0;i<n;i++){var x=x0+i*(tw+g);
+   s+='<rect x="'+x+'" y="'+y0+'" width="'+tw+'" height="130" rx="9" fill="'+T+'"/>'+
+   '<text x="'+(x+tw/2)+'" y="'+(y0+98)+'" fill="'+C.bg+'" font-size="88" font-weight="700" text-anchor="middle" font-family="'+F+'">'+esc(code[i])+'</text>'+
+   '<rect x="'+x+'" y="'+(y0+64)+'" width="'+tw+'" height="3" fill="'+C.bg+'" opacity=".4"/>'}return s}
+ var runs=vis.filter(function(f){return f.k==="run"}).length;
+ var foot=function(){return(coordsOn?tx(450,1104,coords,14,500,2):"")+tx(450,1134,city+(ctry?"  ·  "+ctry:""),16,500,4)};
+ if(L==="board"){
+  if(top){out+=tiles(80)+nb(name,252,24,500,6,780,17).s+foot();R=[60,304,780,756]}
+  else{R=[60,64,780,790];out+=tiles(885)+nb(name,1050,24,500,6,780,17).s+foot()}
+ }else if(L==="poster"){
+  R=[60,56,780,820];out+=tx(450,992,code,124,800,6)+nb(name,1046,22,500,3,780,14).s+foot()
+ }else if(L==="classic"){
+  R=[60,64,780,760];var t=nb(name,892,64,700,0,780,40),sy=t.b+42,ry=sy+22;
+  out+=t.s+tx(450,sy,code+"  ·  "+city+(ctry?"  ·  "+ctry:""),15,500,3)+'<rect x="70" y="'+ry+'" width="760" height="2" fill="'+T+'"/>';
+  var inf=[["LOCATION",city],["AIRPORT CODE",code],["RUNWAYS",String(runs)]];if(coordsOn)inf.push(["COORDINATES",coords]);
+  inf.forEach(function(r,i){out+=tx(i%2?470:70,ry+40+Math.floor(i/2)*34,r[0]+":  "+r[1],14,500,1.5,"start")});
+ }else if(L==="code"){var ca=$("calign").value;R=[60,190,780,950];out+=tx(ca==="left"?70:ca==="right"?830:450,140,code,78,800,-2,ca==="left"?"start":ca==="right"?"end":"middle")
+ }else{
+  R=[60,64,780,880];out+=tx(450+14,1040,code,92,700,28)+nb(name,1082,20,500,7,780,14).s+foot().replace('y="1134"','y="1136"').replace('y="1104"','y="1162"')}
+ var lb,st=(!noInfo&&($("s_compass").checked||$("s_scale").checked))?64:0,fh=R[3]-st,z=+$("zoom").value/100,lb=$("s_rl").checked?64:0,s=Math.min((R[2]-lb)*z/(b-a),(fh-lb)*z/(d2-c2)),mx=(a+b)/2,my=(c2+d2)/2,cx=R[0]+R[2]/2,cy=R[1]+fh/2;
+ function pt(p){return(cx+(p[0]-mx)*s).toFixed(1)+","+(cy+(p[1]-my)*s).toFixed(1)}
+ function layer(k,at){var d=rf.filter(function(f){return f.k===k}).map(function(f){return"M"+f.c.map(pt).join("L")+(f.poly?"Z":"")}).join("");return d?'<path d="'+d+'" '+at+'/>':""}
+ var map="";
+ if($("s_apron").checked&&!only)map+=layer("apron",'fill="'+C.apron+'"');
+ if($("s_building").checked&&!only)map+=layer("building",'fill="'+C.building+'"');
+ if($("s_taxi").checked&&!only)map+=layer("taxi",'fill="none" stroke="'+C.taxi+'" stroke-width="'+$("tw").value+'" stroke-linecap="round" stroke-linejoin="round"');
+ map+=layer("run",'fill="none" stroke="'+C.run+'" stroke-width="'+$("rw").value+'"');
+ var lab="",placed=[],px=function(p){return[cx+(p[0]-mx)*s,cy+(p[1]-my)*s]};
+ if($("s_rl").checked){var g={};
+  rf.forEach(function(f){if(f.k==="run"&&f.ref)(g[f.ref]=g[f.ref]||[]).push(f)});
+  Object.keys(g).forEach(function(ref){
+   var pts=[],A,B,best=-1,i,j;
+   g[ref].forEach(function(f){var n=f.c.length;pts.push({s:px(f.c[0]),o:f.o[0]},{s:px(f.c[n-1]),o:f.o[n-1]})});
+   for(i=0;i<pts.length;i++)for(j=i+1;j<pts.length;j++){var d=Math.hypot(pts[i].s[0]-pts[j].s[0],pts[i].s[1]-pts[j].s[1]);if(d>best){best=d;A=pts[i];B=pts[j]}}
+   if(!A||best<40)return;
+   var ux=(B.s[0]-A.s[0])/best,uy=(B.s[1]-A.s[1])/best,
+   brg=(Math.atan2((B.o[0]-A.o[0])*Math.cos(A.o[1]*Math.PI/180),B.o[1]-A.o[1])*180/Math.PI+360)%360,
+   ps=ref.split("/"),n0=(parseInt(ps[0],10)||0)*10,df=Math.abs(((n0-brg+540)%360)-180),
+   ends=df<90?[ps[0],ps[1]]:[ps[1],ps[0]];
+   [[A,-1,ends[0]],[B,1,ends[1]]].forEach(function(e){if(!e[2])return;
+    var fs=13,w=e[2].length*fs*.62,sh=9+Math.abs(ux)*w/2+Math.abs(uy)*fs*.55,x=e[0].s[0]+ux*sh*e[1],y=e[0].s[1]+uy*sh*e[1];
+    lab+=tx(x.toFixed(1),(y+fs*.35).toFixed(1),e[2],fs,700,1.5);placed.push([x,y,"r"])})})}
+ if($("s_tl").checked){var cand=[],cnt={};
+  rf.forEach(function(f){if(f.k!=="taxi"||!f.ref)return;var L=0,sg=[],i,p,q,d;
+   for(i=1;i<f.c.length;i++){p=px(f.c[i-1]);q=px(f.c[i]);d=Math.hypot(q[0]-p[0],q[1]-p[1]);sg.push([p,q,d]);L+=d}
+   if(L<55)return;var h=L/2,ac=0;
+   for(i=0;i<sg.length;i++){if(ac+sg[i][2]>=h){var t=(h-ac)/(sg[i][2]||1);cand.push({ref:f.ref,L:L,x:sg[i][0][0]+(sg[i][1][0]-sg[i][0][0])*t,y:sg[i][0][1]+(sg[i][1][1]-sg[i][0][1])*t});break}ac+=sg[i][2]}});
+  cand.sort(function(a,b){return b.L-a.L});
+  cand.forEach(function(c){
+   if((cnt[c.ref]||0)>=2||c.x<R[0]||c.x>R[0]+R[2]||c.y<R[1]||c.y>R[1]+fh)return;
+   if(!placed.every(function(q){return Math.hypot(q[0]-c.x,q[1]-c.y)>(q[2]===c.ref?170:36)}))return;
+   cnt[c.ref]=(cnt[c.ref]||0)+1;placed.push([c.x,c.y,c.ref]);
+   lab+='<text x="'+c.x.toFixed(1)+'" y="'+(c.y+4).toFixed(1)+'" fill="'+T+'" font-size="11" font-weight="700" text-anchor="middle" font-family="'+F+'" stroke="'+C.bg+'" stroke-width="4" stroke-linejoin="round" paint-order="stroke">'+esc(c.ref)+"</text>"})}
+ var ex="";
+ if($("s_compass").checked&&!noInfo){var ox=R[0]+R[2]-30,oy=R[1]+R[3]-26;
+  ex+='<g transform="translate('+ox+','+oy+')"><circle r="20" fill="none" stroke="'+T+'" stroke-width="1.5"/><g transform="rotate('+$("rot").value+')"><polygon points="0,-17 5,6 0,1 -5,6" fill="'+T+'"/></g>'+tx(0,-27,"N",12,700,0)+'</g>'}
+ if($("s_scale").checked&&!noInfo){var ppm=s/111320,nice=[100,200,500,1000,2000,5000,10000],n=nice[0];
+  nice.forEach(function(v){if(v*ppm<=150)n=v});var len=n*ppm,bx=R[0]+10,by=R[1]+R[3]-18;
+  ex+='<path d="M'+bx+","+(by-8)+"V"+by+"H"+(bx+len)+"V"+(by-8)+'" fill="none" stroke="'+T+'" stroke-width="2"/>'+tx(bx+len/2,by-12,n>=1000?n/1000+" KM":n+" M",13,500,1.5)}
+ var eo="";
+ if(editMode&&!only){var vs={},g1="",g2="";vis.forEach(function(f){vs[f.id]=1});
+  feats.forEach(function(f){if(f.k!=="building"||!f.poly)return;var rotated=projected[f.id]||f.c.map(rp),P=rotated.map(pt),q0=P[0].split(","),qx=+q0[0],qy=+q0[1];
+   if(qx<R[0]-40||qx>R[0]+R[2]+40||qy<R[1]-40||qy>R[1]+fh+40)return;var d="M"+P.join("L")+"Z";
+   if(vs[f.id])g1+='<path data-shape-id="'+f.id+'" d="'+d+'" fill="#ff3b30" fill-opacity=".25" stroke="#ff3b30" stroke-width="1.6" stroke-linejoin="round"/>';
+   else g1+='<path data-shape-id="'+f.id+'" d="'+d+'" fill="none" stroke="'+T+'" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="4 3"/>';
+   g2+='<path data-id="'+f.id+'" d="'+d+'" fill="#000" fill-opacity="0" stroke="#000" stroke-opacity="0" stroke-width="18" vector-effect="non-scaling-stroke" stroke-linejoin="round" pointer-events="all" style="cursor:pointer"/>'});
+  eo='<g class="eo">'+g1+g2+"</g>"}
+ var sv='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+" "+H+'" width="'+W+'" height="'+H+'"><rect width="100%" height="100%" fill="'+C.bg+'"/>';
+ if($("s_frame").checked)sv+='<rect x="26" y="26" width="848" height="1148" fill="none" stroke="'+T+'" stroke-width="2"/>';
+ sv+='<clipPath id="mc"><rect x="'+R[0]+'" y="'+R[1]+'" width="'+R[2]+'" height="'+fh+'"/></clipPath><g clip-path="url(#mc)">'+map+"</g>"+lab+ex+out+eo+"</svg>";
+ $("stage").innerHTML=sv;
+ applyEditorView();
+ $("demo").textContent=isDemo?"Sample layout · load an airport to replace it":"";
+}
+
+function q(code){
+ var keys=code.length===3?["iata","faa","ref"]:["icao","ref"];
+ var lookup=keys.map(function(k){return'nwr["aeroway"="aerodrome"]["'+k+'"="'+code+'"];'}).join("\n");
+ return'[out:json][timeout:90];\n(\n'+lookup+'\n)->.s;\n.s map_to_area->.a;\n(\n  way["aeroway"~"runway|taxiway|taxilane|apron|terminal|helipad"](area.a);\n  way["building"](area.a);\n);\nout geom qt;'}
+function link(){var c=$("code").value.trim().toUpperCase();if(c.length>=3)$("otlink").href="https://overpass-turbo.eu/?Q="+encodeURIComponent(q(c))+"&R"}
+// Try a North America-focused mirror first. Public Overpass instances can be busy,
+// so the global servers remain as fallbacks.
+var OP=[
+ "https://ovp.dresel.systems/api-na/interpreter",
+ "https://overpass.private.coffee/api/interpreter",
+ "https://overpass.kumi.systems/api/interpreter",
+ "https://overpass-api.de/api/interpreter"
+];
+function overpass(qs,i){
+ i=i||0;
+ var controller=window.AbortController?new AbortController():null,timer=null;
+ var opts={method:"POST",body:"data="+encodeURIComponent(qs)};
+ if(controller){opts.signal=controller.signal;timer=setTimeout(function(){controller.abort()},100000)}
+ return fetch(OP[i],opts).then(function(r){
+  if(!r.ok)throw new Error("Overpass HTTP "+r.status);
+  return r.json();
+ })
+ .catch(function(e){if(i+1<OP.length)return overpass(qs,i+1);throw e})
+ .then(function(v){if(timer)clearTimeout(timer);return v},function(e){if(timer)clearTimeout(timer);throw e});
+}
+var AIRPORT_CACHE_DB="tarmac-airport-cache",AIRPORT_CACHE_TTL=7*24*60*60*1000,airportCacheDbPromise=null;
+function openAirportCache(){
+ if(!window.indexedDB)return Promise.resolve(null);
+ if(airportCacheDbPromise)return airportCacheDbPromise;
+ airportCacheDbPromise=new Promise(function(resolve){
+  var req;try{req=indexedDB.open(AIRPORT_CACHE_DB,1)}catch(e){resolve(null);return}
+  req.onupgradeneeded=function(){var db=req.result;if(!db.objectStoreNames.contains("maps"))db.createObjectStore("maps",{keyPath:"code"})};
+  req.onsuccess=function(){resolve(req.result)};req.onerror=function(){resolve(null)};req.onblocked=function(){resolve(null)};
+ });
+ return airportCacheDbPromise;
+}
+function readAirportCache(code){return openAirportCache().then(function(db){if(!db)return null;return new Promise(function(resolve){try{var req=db.transaction("maps","readonly").objectStore("maps").get(code);req.onsuccess=function(){resolve(req.result||null)};req.onerror=function(){resolve(null)}}catch(e){resolve(null)}})}).catch(function(){return null})}
+function writeAirportCache(code,data){return openAirportCache().then(function(db){if(!db)return;return new Promise(function(resolve){try{var tx=db.transaction("maps","readwrite");tx.objectStore("maps").put({code:code,savedAt:Date.now(),data:data});tx.oncomplete=function(){resolve()};tx.onerror=function(){resolve()};tx.onabort=function(){resolve()}}catch(e){resolve()}})}).catch(function(){})}
+$("go").onclick=async function(){
+ var c=$("code").value.trim().toUpperCase();if(c.length<3){setStatus("Enter a 3 or 4 letter airport code.");return}
+ link();$("fallback").style.display="none";$("go").disabled=true;var cached=null;
+ try{
+  setStatus("Checking for a saved airport map…");cached=await readAirportCache(c);
+  if(cached&&cached.data&&Date.now()-cached.savedAt<AIRPORT_CACHE_TTL&&parse(cached.data)){
+   setStatus("Loaded saved "+c+" map instantly. Saved maps refresh after 7 days.");render();pulse();return;
+  }
+  setStatus("Connecting to a nearby map-data server… large airports can take longer the first time.");
+  var j=await overpass(q(c));
+  if(parse(j)){writeAirportCache(c,j);setStatus("Loaded "+feats.length+" shapes. This airport is saved in this browser for faster visits.");render();pulse()}
+ }catch(e){
+  if(cached&&cached.data&&parse(cached.data)){setStatus("OpenStreetMap is slow right now. Loaded your saved "+c+" map instead.");render();pulse()}
+  else{setStatus("Couldn’t reach OpenStreetMap.");$("fallback").style.display="block"}
+ }finally{$("go").disabled=false}
+};
+$("file").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{if(parse(JSON.parse(r.result))){setStatus("Loaded "+feats.length+" shapes.");render();pulse()}}catch(x){setStatus("Couldn’t read that file.")}};r.readAsText(f)};
+function dl(blob,n){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=n;document.body.appendChild(a);a.click();a.remove()}
+$("svg").onclick=function(){dl(new Blob([cleanSvg()],{type:"image/svg+xml"}),$("code").value+"-poster.svg")};
+$("png").onclick=function(){var img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=3000;c.height=4000;
+ var g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(img,0,0,3000,4000);var u=c.toDataURL("image/png");$("oi").src=u;$("dla").href=u;$("ov").style.display="block"};
+ img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(cleanSvg().replace('width="900" height="1200"','width="3000" height="4000"'))};
+$("cl").onclick=function(e){e.preventDefault();$("ov").style.display="none"};
+var renderQueued=false;
+function scheduleRender(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(function(){renderQueued=false;render()})}
+document.querySelectorAll("input,select").forEach(function(el){if(el.type!=="file"){el.addEventListener("input",function(){$("bval").textContent=+$("bmin").value?"under "+$("bmin").value+" m²":"off";if(el.id==="code")fill();scheduleRender();link()});el.addEventListener("change",scheduleRender)}});
+$("north").onclick=function(){$("rot").value=0;render()};
+function cleanSvg(){var d=document.createElement("div");d.innerHTML=$("stage").innerHTML;[].forEach.call(d.querySelectorAll(".eo"),function(n){n.parentNode.removeChild(n)});return d.innerHTML}
+function applyEditorView(){
+ var svg=$("stage").querySelector("svg");
+ if(svg)svg.style.transform=editMode?"translate("+editPanX+"px,"+editPanY+"px) scale("+editZoom+")":"";
+ $("zoomReadout").textContent=Math.round(editZoom*100)+"%";
+ document.body.classList.toggle("tool-pan",editMode&&pickMode==="pan");
+ document.body.classList.toggle("tool-box",editMode&&pickMode==="box");
+}
+function setEditorZoom(v){editZoom=Math.max(1,Math.min(5,v));applyEditorView()}
+function resetEditorView(){editZoom=1;editPanX=0;editPanY=0;applyEditorView()}
+function updEdit(){var h=0,k=0,i;for(i in ov){if(ov[i]==="hide")h++;else k++}
+ var msg=pickMode==="box"?"Drag across the map to select several buildings. Choose whether to hide or keep them below.":pickMode==="pan"?"Drag to move the zoomed map. Switch back to Tap buildings to change individual buildings.":"Tap a building to hide it. Dashed outlines are hidden; tap one to bring it back.";
+ $("editmsg").textContent=msg+(h||k?" You’ve hidden "+h+" and kept "+k+".":"");
+ $("reset").disabled=!(h||k);$("edit").setAttribute("aria-pressed",editMode?"true":"false");$("edit").textContent=editMode?"Done selecting":"Select buildings";$("editbar").hidden=!editMode;$("selectTools").hidden=!editMode;$("boxOptions").hidden=pickMode!=="box";
+ $("toolHint").textContent=pickMode==="box"?"Drag a rectangle around the buildings you want to change. You can zoom in first for more accuracy.":pickMode==="pan"?"Drag the poster to move around. Use the zoom buttons or pinch with two fingers.":"Zoom in for more accuracy, then tap a building to change whether it appears on the poster.";
+ document.body.classList.toggle("editing",editMode);applyEditorView()}
+window.updEdit=updEdit;
+$("edit").onclick=function(){editMode=!editMode;dragState=null;$("selectionRect").hidden=true;if(!editMode){pickMode="tap";resetEditorView()}updEdit();render()};
+$("reset").onclick=function(){ov={};updEdit();render()};
+$("pickMode").onchange=function(){pickMode=this.value;dragState=null;$("selectionRect").hidden=true;updEdit();render()};
+$("boxAction").onchange=function(){boxAction=this.value};
+$("zoomIn").onclick=function(){setEditorZoom(editZoom*1.25)};
+$("zoomOut").onclick=function(){setEditorZoom(editZoom/1.25)};
+$("resetView").onclick=function(){resetEditorView()};
+$("stage").addEventListener("click",function(e){if(!editMode||pickMode!=="tap")return;var t=e.target.closest?e.target.closest("[data-id]"):null;if(!t)return;
+ var id=+t.getAttribute("data-id"),now=visible().some(function(x){return x.id===id}),auto=visible(true).some(function(x){return x.id===id}),want=!now;
+ if(want===auto)delete ov[id];else ov[id]=want?"show":"hide";updEdit();render()});
+
+function applyBoxSelection(rect){
+ var shapes=[].slice.call(document.querySelectorAll("#stage [data-shape-id]")),chosen=[];
+ shapes.forEach(function(el){var r=el.getBoundingClientRect();
+  if(r.right>=rect.left&&r.left<=rect.right&&r.bottom>=rect.top&&r.top<=rect.bottom)chosen.push(+el.getAttribute("data-shape-id"))});
+ if(!chosen.length)return;
+ var automatic=visible(true),autoIds={};automatic.forEach(function(f){autoIds[f.id]=true});
+ chosen.forEach(function(id){var want=boxAction==="show";if(want===!!autoIds[id])delete ov[id];else ov[id]=want?"show":"hide"});
+ updEdit();render();
+}
+var viewport=$("stageViewport"),selectionRect=$("selectionRect");
+function updateSelectionRect(x,y){
+ var l=Math.min(dragState.x,x),t=Math.min(dragState.y,y),w=Math.abs(x-dragState.x),h=Math.abs(y-dragState.y);
+ selectionRect.style.left=l+"px";selectionRect.style.top=t+"px";selectionRect.style.width=w+"px";selectionRect.style.height=h+"px";
+}
+viewport.addEventListener("pointerdown",function(e){
+ if(!editMode)return;
+ if(e.pointerType==="mouse"&&e.button!==0)return;
+ pointerMap[e.pointerId]={x:e.clientX,y:e.clientY};
+ var ids=Object.keys(pointerMap);
+ if(ids.length===2){
+  var a=pointerMap[ids[0]],b=pointerMap[ids[1]];pinchState={distance:Math.hypot(a.x-b.x,a.y-b.y),zoom:editZoom};
+  dragState=null;selectionRect.hidden=true;return;
+ }
+ if(ids.length>2)return;
+ var vr=viewport.getBoundingClientRect(),x=e.clientX-vr.left,y=e.clientY-vr.top;
+ if(pickMode==="box"){
+  e.preventDefault();dragState={type:"box",pointerId:e.pointerId,x:x,y:y};
+  selectionRect.hidden=false;updateSelectionRect(x,y);
+  try{viewport.setPointerCapture(e.pointerId)}catch(err){}
+ }else if(pickMode==="pan"){
+  e.preventDefault();dragState={type:"pan",pointerId:e.pointerId,lastX:e.clientX,lastY:e.clientY};
+  document.body.classList.add("dragging");
+  try{viewport.setPointerCapture(e.pointerId)}catch(err){}
+ }
+});
+viewport.addEventListener("pointermove",function(e){
+ if(pointerMap[e.pointerId])pointerMap[e.pointerId]={x:e.clientX,y:e.clientY};
+ if(pinchState&&Object.keys(pointerMap).length>=2){
+  var ids=Object.keys(pointerMap),a=pointerMap[ids[0]],b=pointerMap[ids[1]],dist=Math.hypot(a.x-b.x,a.y-b.y);
+  if(pinchState.distance>0)setEditorZoom(pinchState.zoom*dist/pinchState.distance);
+  return;
+ }
+ if(!dragState||dragState.pointerId!==e.pointerId)return;
+ if(dragState.type==="box"){
+  var vr=viewport.getBoundingClientRect();updateSelectionRect(e.clientX-vr.left,e.clientY-vr.top);
+ }else if(dragState.type==="pan"){
+  editPanX+=e.clientX-dragState.lastX;editPanY+=e.clientY-dragState.lastY;
+  dragState.lastX=e.clientX;dragState.lastY=e.clientY;applyEditorView();
+ }
+});
+function endPointer(e){
+ if(dragState&&dragState.pointerId===e.pointerId){
+  var done=dragState;dragState=null;document.body.classList.remove("dragging");
+  if(done.type==="box"){
+   var vr=viewport.getBoundingClientRect(),x=e.clientX-vr.left,y=e.clientY-vr.top;
+   var l=Math.min(done.x,x),t=Math.min(done.y,y),r=Math.max(done.x,x),b=Math.max(done.y,y);
+   selectionRect.hidden=true;
+   if(r-l>7&&b-t>7)applyBoxSelection({left:vr.left+l,top:vr.top+t,right:vr.left+r,bottom:vr.top+b});
+  }
+ }
+ delete pointerMap[e.pointerId];
+ if(Object.keys(pointerMap).length<2)pinchState=null;
+}
+viewport.addEventListener("pointerup",endPointer);
+viewport.addEventListener("pointercancel",endPointer);
+viewport.addEventListener("lostpointercapture",endPointer);
+viewport.addEventListener("wheel",function(e){if(!editMode)return;if(e.ctrlKey||e.metaKey){e.preventDefault();setEditorZoom(editZoom*(e.deltaY<0?1.12:1/1.12))}},{passive:false});
+$("layout").addEventListener("change",function(){var c=$("layout").value==="code";$("s_only").checked=c;$("s_rl").checked=!c;if(c)$("s_tl").checked=false;render()});
+(function(){var els=[].slice.call(document.querySelectorAll(".reveal"));if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
+loadDemo();link();$("bval").textContent="under "+$("bmin").value+" m²";render();
+
+function pulse(){var st=$("stage");st.classList.remove("pulse");void st.offsetWidth;st.classList.add("pulse");clearTimeout(pulse.t);pulse.t=setTimeout(function(){st.classList.remove("pulse")},700)}
+(function(){var pre=$("pre"),bs=function(){return[].slice.call(pre.querySelectorAll("button"))};
+ bs().forEach(function(b,i){b.style.animationDelay=(i*12)+"ms"});
+ pre.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;bs().forEach(function(x){x.classList.remove("on")});b.classList.add("on");pulse()});
+ document.addEventListener("change",function(e){if(e.target.tagName==="SELECT")pulse()});
+ pulse()})();
+</script>
+</body>
+</html>
